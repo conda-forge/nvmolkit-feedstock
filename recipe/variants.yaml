@@ -1,6 +1,7 @@
 # librdkit_dev is zipped with libboost_* because each librdkit build links
-# against a specific libboost minor version. The RDKit list matches the
-# nvMolKit PyPI wheel matrix (2025.09.6 and 2026.03.1 through 2026.03.6).
+# against a specific libboost minor version. Keep the v0.7 variants and add
+# the two 2026.09 patch releases compatible with nvMolKit 0.8.0.
+# 2026.09.1 is excluded because of the upstream header issue.
 librdkit_dev:
   - "2025.9.6"
   - "2026.3.1"
@@ -9,9 +10,13 @@ librdkit_dev:
   - "2026.3.4"
   - "2026.3.5"
   - "2026.3.6"
+  - "2026.9.2"
+  - "2026.9.3"
 
 libboost_devel:
   - "1.86"
+  - "1.90"
+  - "1.90"
   - "1.90"
   - "1.90"
   - "1.90"
@@ -27,9 +32,13 @@ libboost_headers:
   - "1.90"
   - "1.90"
   - "1.90"
+  - "1.90"
+  - "1.90"
 
 libboost_python_devel:
   - "1.86"
+  - "1.90"
+  - "1.90"
   - "1.90"
   - "1.90"
   - "1.90"

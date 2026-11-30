@@ -1,5 +1,5 @@
 context:
-  version: "0.7.0"
+  version: "0.8.0"
 
 package:
   name: "nvmolkit"
@@ -7,7 +7,7 @@ package:
 
 source:
   url: https://github.com/NVIDIA-BioNeMo/nvMolKit/archive/v${{ version }}.tar.gz
-  sha256: 1059b121b268e4255120bb0ef090dd4e18a1c368e62f8e1d56edca6b6c1613d4
+  sha256: b3737fa4923f886f43b8ef36b943a833a8a666760e4c8dec74debb241645201d
 
 build:
   number: 0
@@ -16,6 +16,8 @@ build:
     - win
     - cuda_compiler_version == "None"
     - match(python, "<3.11")
+    - match(python, ">=3.16")
+    - match(python, ">=3.15") and match(librdkit_dev, "<2026.9.2")
 requirements:
   build:
     - ${{ stdlib('c') }}
@@ -39,7 +41,7 @@ requirements:
     - librdkit-dev ==${{ librdkit_dev }}
     - pip
     - python
-    - rdkit
+    - rdkit ==${{ librdkit_dev }}
     - scikit-build
     - setuptools
   run:
