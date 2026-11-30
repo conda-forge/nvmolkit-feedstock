@@ -18,6 +18,10 @@ build:
     - match(python, "<3.11")
     - match(python, ">=3.16")
     - match(python, ">=3.15") and match(librdkit_dev, "<2026.9.2")
+    # RDKit 2026.09 headers pull <arm_neon.h> into CUDA sources via
+    # boost::unordered_flat_map, which nvcc cannot parse on aarch64.
+    # Remove once nvMolKit keeps those headers out of .cu files.
+    - aarch64 and match(librdkit_dev, ">=2026.9.2")
 requirements:
   build:
     - ${{ stdlib('c') }}
